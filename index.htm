@@ -1,0 +1,177 @@
+<HTML> 
+<HEAD>
+<TITLE> MISSION IMPOSSIBLE FALLOUT </TITLE>
+<style>
+        body { 
+            margin: 40px;
+            background-image: url("3.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+    </style>
+<H1 class="white-text center"> MISSION IMPOSSIBLE FALLOUT </H1> <HR>
+</HEAD>
+<BODY>
+<div class="container">
+    <img src="MI.jpg">
+    <H2 class="white-text"> <B> Duration: </B> 2h27m | 2018 | PG-13 | IMDb rating: 7.7/10  <BR> <BR> A group of terrorists plans to detonate three plutonium cores for a simultaneous nuclear attack on different cities. Ethan Hunt, along with his IMF team, sets out to stop the carnage.  </H2>
+    
+
+</div>
+<HR>
+<H3 class="white-text"> <B> <U> Mission Impossible Fallout </U> </B> is a 2018 American action spy film. In this high-stakes installment of the Mission: Impossible series, IMF agent Ethan Hunt faces a new global threat when a shadowy terrorist organization resurfaces with plans that could destabilize the world. After a mission goes wrong, Ethan is forced to make impossible choices that put lives, alliances, and his own reputation on the line. Joined by his loyal team and an uneasy new ally, Ethan races across Europe and Asia, navigating deception, shifting loyalties, and relentless enemies. As the danger escalates, personal consequences collide with global stakes, testing Ethan’s belief that no one should ever be sacrificed for the greater good. Packed with breathtaking action, daring stunts, and emotional depth, the film explores trust, loyalty, and the cost of doing what’s right when the world is watching—and when it isn’t. </H3>
+<HR>
+<H2 class="white-text"> <U>  Directors: </U> </H2> 
+<H3 class="white-text"> Brad Bird </H3>
+<H3 class="white-text"> Jan Pinkava </H3>
+<BR> 
+<H2 class="white-text"> <U>  Writers: </U> </H2> 
+<H3 class="white-text"> Brad Bird </H3>
+<H3 class="white-text"> Jan Pinkava </H3>
+<H3 class="white-text"> Jim Capobianco </H3>
+<BR>
+<H2 class="white-text"> <U>  Starring: </U> </H2> 
+<H3 class="white-text"> Brad Garrett </H3>
+<H3 class="white-text"> Lou Romano </H3>
+<H3 class="white-text"> Patton Oswald </H3>
+<BR>
+<HR>
+<h2 class="white-text"><u>Trailer:</u></h2>
+
+<div class="video-container">
+  <video id="myVideo" width="640" height="360">
+    <source src="mission_impossible.mp4" type="video/mp4">
+    Το πρόγραμμα περιήγησής σας δεν υποστηρίζει το βίντεο.
+  </video>
+
+  <!-- Progress bar πάνω από όλα -->
+  <div class="progress-container">
+    <label class="white-text">Progress:</label>
+    <input type="range" id="progressBar" min="0" max="100" value="0">
+  </div>
+
+  <!-- Controls κάτω από το progress bar -->
+  <div class="controls">
+    <button onclick="playVideo()">Play</button>
+    <button onclick="pauseVideo()">Pause</button>
+    <button onclick="muteVideo()">Mute/Unmute</button>
+    <button onclick="toggleFullScreen()">Fullscreen</button>
+
+    <!-- Volume slider δίπλα από τα κουμπιά -->
+    <label class="white-text">Volume:
+      <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="1">
+    </label>
+  </div>
+</div>
+
+<style>
+  /* Container του βίντεο */
+  .video-container {
+    width: 640px;
+    position: relative;
+    margin-top: 10px;
+    background-color: black;
+    padding: 10px;
+  }
+
+  /* Progress bar πάνω από όλα */
+  .progress-container {
+    margin-top: 5px;
+    margin-bottom: 10px;
+  }
+
+  /* Controls κάτω από progress bar */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button {
+    margin-right: 5px;
+  }
+
+  input[type="range"] {
+    vertical-align: middle;
+  }
+
+  /* Λευκά γράμματα για labels */
+  .white-text {
+    color: white;
+    font-weight: bold;
+  }
+
+  /* Κάνουμε τον slider του ήχου και progress πιο εμφανή */
+  #progressBar, #volumeControl {
+    width: 200px;
+  }
+</style>
+
+<script>
+const video = document.getElementById("myVideo");
+const progressBar = document.getElementById("progressBar");
+const volumeControl = document.getElementById("volumeControl");
+
+// Play / Pause / Mute / Volume
+function playVideo() {
+  video.play();
+}
+
+function pauseVideo() {
+  video.pause();
+}
+
+function muteVideo() {
+  video.muted = !video.muted;
+}
+
+volumeControl.addEventListener('input', () => {
+  video.volume = volumeControl.value;
+});
+
+// Fullscreen
+function toggleFullScreen() {
+  if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitRequestFullscreen) { /* Safari */
+    video.webkitRequestFullscreen();
+  } else if (video.msRequestFullscreen) { /* IE11 */
+    video.msRequestFullscreen();
+  }
+}
+
+// Update progress bar while playing
+video.addEventListener('timeupdate', () => {
+  const value = (100 / video.duration) * video.currentTime;
+  progressBar.value = value;
+});
+
+// Seek video when slider is moved
+progressBar.addEventListener('input', () => {
+  video.currentTime = video.duration * (progressBar.value / 100);
+});
+</script>
+<style>
+  .white-text {
+    color: white;
+  }
+</style>
+<style>
+  .center {
+    text-align: center;
+  }
+</style>
+<style>
+  body {
+    margin: 100px;   
+  }
+</style>
+<style>
+.container {
+    display: flex;           
+    align-items: flex-start; 
+    gap: 20px;              
+}
+</style>
+</BODY>
+</HTML>
